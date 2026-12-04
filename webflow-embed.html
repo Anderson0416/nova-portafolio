@@ -35,6 +35,18 @@
     document.write(html);
     document.close();
 
+    // Refuerzo: neutraliza cualquier enlace de WhatsApp que haya quedado.
+    function neutralizarWhatsApp() {
+      var links = document.querySelectorAll('a[href*="wa.me"]');
+      for (var i = 0; i < links.length; i++) {
+        links[i].setAttribute('href', '#');
+        links[i].setAttribute('data-wa-off', '1');
+        links[i].setAttribute('aria-disabled', 'true');
+      }
+    }
+    neutralizarWhatsApp();
+    new MutationObserver(neutralizarWhatsApp).observe(document.body, { childList: true, subtree: true });
+
     // Bloquea clics (y teclado) en los enlaces de WhatsApp neutralizados.
     document.addEventListener('click', function (e) {
       var a = e.target.closest('[data-wa-off]');
